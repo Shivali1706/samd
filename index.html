@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Strength Checker</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: url('https://images.unsplash.com/photo-1519681393784-d120267933ba') no-repeat center center/cover;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.container:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+
+h2 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 12px;
+    width: 80%;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    margin-bottom: 15px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+input:hover {
+    transform: scale(1.05);
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4b2b;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff416c;
+    transform: scale(1.1);
+}
+
+#message {
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Password Toggle</h2>
+    <input type="password" id="pass" placeholder="Enter your password" onkeyup="checkpassword()">
+    <br>
+    <button id="toggleBtn">Show</button>
+    <h3 id="message"></h3>
+</div>
+
+<script>
+function checkpassword(){
+    let pwd = document.getElementById("pass").value;
+    let message = document.getElementById("message");
+
+    if (pwd.length === 0){
+        message.innerText = "";
+    }
+    else if(pwd.length < 5){
+        message.innerText = "Weak Password";
+        message.style.color = "red";
+    }
+    else if(pwd.length >= 5 && pwd.length < 8){
+        message.innerText = "Medium Password";
+        message.style.color = "orange";
+    }
+    else{
+        message.innerText = "Strong Password";
+        message.style.color = "lightgreen";
+    }
+}
+
+const input = document.getElementById('pass');
+const btn = document.getElementById('toggleBtn');
+
+btn.addEventListener('click', () => {
+    if(input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'Hide';
+    } else {
+        input.type = 'password';
+        btn.textContent = 'Show';
+    }
+});
+</script>
+
+</body>
+</html>
